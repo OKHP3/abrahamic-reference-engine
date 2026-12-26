@@ -356,7 +356,7 @@ Source threads: ChatGPT shared threads from 2026-06-14/15.
 - https://chatgpt.com/share/6a3caabd-a68c-83ea-88e6-643be78bd23a
 - https://chatgpt.com/share/6a3caada-e48c-83ea-8c6d-9dbc54e11222
 
-**Limitation:** Both threads render client-side only. Programmatic extraction requires a headless browser. Thread summaries are captured in the Notion anchor (895d08a0-f20f-4f8d-bb8d-c9dd55dee405).
+**Limitation:** Both threads render client-side only. Programmatic extraction requires a headless browser. The full thread summary is in this repository at `public/origin/are00_thread_summary.md`.
 
 ---
 
@@ -375,7 +375,7 @@ Source threads: ChatGPT shared threads from 2026-06-14/15.
 - **Suite:** FoundRy
 - **Type:** SPA + Agent Skills Package
 - **GitHub:** https://github.com/OKHP3/abrahamic-reference-engine
-- **Notion Anchor:** https://app.notion.com/p/895d08a0f20f4f8dbb8dc9dd55dee405
+- **Origin and design record:** `public/origin/are00_thread_summary.md` and `public/origin/gpt_religion_project/`, kept in this repository so nothing here depends on Notion
 - **Local (Windows):** `C:\Users\jamie\OKH-Local\04_GitHub_Mirrors\abrahamic-reference-engine`
 - **Local (Mac):** `/Volumes/OKH-Local/04_GitHub_Mirrors/abrahamic-reference-engine`
 - **Status:** Active / In Development
@@ -388,9 +388,9 @@ Three Notion pages were read via the Notion API:
 
 | Page | Blocks | Outcome |
 |------|--------|---------|
-| Main project page (03572df2) | 0 | Empty page -- no content to extract |
-| ARE Notion Anchor (895d08a0) | 105 | Rich content extracted -- see Project Origin and Section 9 tone additions |
-| Notion-GitHub Routing Hub (e2949892) | 27 | Structural routing index; table cells not exposed by block API at top level |
+| Main project page | 0 | Empty page -- no content to extract |
+| ARE project page | 105 | Rich content extracted -- see Project Origin and Section 9 tone additions |
+| Notion-GitHub Routing Hub | 27 | Structural routing index; table cells not exposed by block API at top level |
 
 Net-new content merged: audience framing, authority boundary, tone constraint, Phase 2 deferred note, Project Origin section, NIV added to translation-matrix.md.
 
