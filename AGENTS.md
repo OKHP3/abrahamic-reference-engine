@@ -72,7 +72,7 @@ The following are the only items allowed at the repo root:
 .agents/           skills, memory, and skill-scoped support files
 .github/           Actions workflows
 brand-styles/      ARE visual style registry and profiles
-docs/              durable architecture decision records
+docs/              architecture decisions, product reviews, and release evidence
 public/            static assets (favicon, etc.)
 screenshots/       tracked accessibility review evidence
 scripts/           repository-level validation scripts
@@ -162,7 +162,8 @@ move them under `.agents/` without updating the publication contract.
 
 ## Section 6: Agent Skills
 
-ARE ships four project-specific `okhp3-*` skills distributed via https://github.com/OKHP3/skillz.
+The [Skill library](src/pages/SkillsGallery.tsx) presents five operational skills.
+Reusable skills are distributed via https://github.com/OKHP3/skillz.
 Read the SKILL.md before using any skill. They are self-contained and work without the SPA.
 
 | Skill | Path | Purpose |
@@ -171,9 +172,10 @@ Read the SKILL.md before using any skill. They are self-contained and work witho
 | `okhp3-tradition-reference` | `.agents/skills/okhp3-tradition-reference/SKILL.md` | Metadata: canon, translations, Pew share, API provider |
 | `okhp3-cross-tradition-compare` | `.agents/skills/okhp3-cross-tradition-compare/SKILL.md` | 20 pre-seeded cross-tradition themes |
 | `okhp3-tradition-observance-calendar` | `.agents/skills/okhp3-tradition-observance-calendar/SKILL.md` | Observance data, Computus, and iCalendar output |
+| `okhp3-celestial-data` | `.agents/skills/okhp3-celestial-data/SKILL.md` | Offline astronomical calculations for calendar workflows |
 
-The repository also contains reusable tooling skills: `okhp3-celestial-data`,
-`okhp3-skill-cataloger`, and `okhp3-skill-foundry`. The generated inventory is
+The repository also contains tools such as `okhp3-skill-cataloger` and
+`okhp3-skill-foundry` for maintaining packages. The generated inventory is
 `.agents/skills/README.md`.
 
 ---
@@ -188,7 +190,7 @@ src/
   data/         Static tradition, knowledge, comparison, theme, and translation data
   hooks/        Client-side usage analytics hook
   lib/          Calendar clients, observance helpers, celestial math, and iCalendar generation
-  pages/        TraditionBrowser, VerseLookup, CrossTraditionCompare, ObservancesCalendar, OriginArchive
+  pages/        TraditionBrowser, VerseLookup, CrossTraditionCompare, ObservancesCalendar, SkillsGallery, OriginArchive
   App.tsx       Root component with BrowserRouter and route definitions
   main.tsx      Entry point and provider composition
   index.css     Tailwind 4 import plus custom color tokens
@@ -197,8 +199,9 @@ src/
 
 .github/
   workflows/
-    ci.yml              Build check on pull requests and pushes to main
-    deploy-pages.yml    Build + deploy to GitHub Pages on push to main
+    ci.yml                 Build, lint, and regression checks
+    deploy-pages.yml       Build, deploy to Pages, and test the hosted site
+    technology-audit.yml   Scheduled and manual release comparisons
 
 .agents/
   skills/
@@ -220,6 +223,11 @@ src/
 
 docs/
   adr/                         durable architecture decision records
+  reviews/                     product, release, and technology reviews
+
+tests/
+  api-contracts.test.ts        provider, provenance, and lookup tests
+  browser/app.spec.ts          routes, interactions, accessibility, and Pages tests
 
 brand-styles/
   registry.yaml                ARE style registry
@@ -245,11 +253,20 @@ absent. The command inventory is:
 | `npm run lint` | Run ESLint checks on the application source |
 | `npm run test:unit` | Run deterministic API contract tests |
 | `npm run test:skill-sync` | Check complete skill publication mirrors against canonical packages |
-| `npm run test:e2e` | Run deterministic browser checks |
+| `npm run test:e2e` | Run deterministic browser checks with Chromium |
+| `npm run test:pages` | Verify generated asset and manifest paths after a build |
+| `npm run test:e2e:pages` | Check local production routes and the Pages fallback after a build |
+| `npm run test:e2e:pages:hosted` | Check an existing deployment with `PLAYWRIGHT_BASE_URL` set to its URL |
+| `npm run test:mercury-dates` | Validate Mercury retrograde date coverage |
+| `npm run test:technologies` | Test technology inventory and version selection |
+| `npm run audit:technologies -- --output .local/state/technology-audit` | Refresh the release comparison. Add `--offline` for source inventory only. |
 | `npm run test:api` | Live provider checks in `scripts/test-api-live.js`; use when changing API adapters |
 
-The GitHub Actions workflows install dependencies and run the build and relevant
-checks. Live API checks require network access and are provider-dependent.
+CI builds the app and checks lint, API contracts, browser behavior, Pages paths,
+skill mirrors, technology selection, and Mercury dates. Deployment runs the
+API contract tests before building and the hosted browser checks after publishing.
+The [September repair record](.agents/memory/threads/ci-and-pages-repair-2026-09.md)
+explains the lockfile and route checks. Live API checks contact external providers.
 
 ---
 
@@ -259,13 +276,15 @@ Confirmed from the source tree and route definitions:
 
 - This is one Git repository containing a static SPA and a reusable skills package. No nested independent application was found.
 - The primary user workflows are browsing five Christian denominations across three tradition families, looking up passages, comparing 20 themes, and reviewing a year-selectable observance calendar with `.ics` downloads.
-- The hidden `/origin` route exposes a historical project archive from `public/origin/`; it is not a primary research workflow.
+- Phrase discovery matches contiguous text in the checked-in comparison quotations after normalization. It excludes editorial commentary. See the [matching rules](.agents/memory/phrase-discovery-boundary.md).
+- The sidebar links to the five operational skills at `/skills` and the historical archive at `/origin`. The archive assets live in `public/origin/`.
 - The browser calls public, anonymous providers directly. There is no backend, database, server-side rendering, or authentication layer.
 - `src/api/` owns passage and Hadith retrieval. `src/lib/` owns calendar integrations, local calendar math, Wikipedia descriptions, and `.ics` generation. Static content belongs in `src/data/` or the relevant skill package.
 - GitHub Pages deployment copies `dist/index.html` to `dist/404.html` for SPA fallback routing.
 
 Known gaps and risks:
 
+- See [product and release reviews](docs/reviews/) for the prototype's canon, edition, and provider limits.
 - Local checks require dependencies installed for the current lockfile.
 - Provider availability, translation coverage, and calendar results can change independently of the repository. Record confirmed provider gaps in `.agents/skills/okhp3-tradition-reference/knowledge/reserve-02-api-gap-register.md`.
 
