@@ -26,6 +26,8 @@ For governance rules, scope constraints, and agent guidelines, see [AGENTS.md](A
 | `npm run test:unit` | Run deterministic API contract tests without network access |
 | `npm run test:e2e` | Run deterministic desktop/mobile browser checks without live providers |
 | `npm run test:pages` | Verify production base-path assets and manifest paths |
+| `npm run test:e2e:pages` | Check the local production build under the Pages base path |
+| `npm run test:e2e:pages:hosted` | Check an existing deployment at `PLAYWRIGHT_BASE_URL` |
 | `npm run test:api` | Run live API tests against all providers -- exit 0 = healthy |
 | `npm run test:skill-sync` | Verify skills/ mirrors match .agents/skills/ canonical copies -- exit 0 = in sync |
 
@@ -41,18 +43,15 @@ Run this before releasing any change that touches `src/api/`.
 
 ---
 
-## Current State (repository audit: 2026-07-13)
+## Current State
 
-- SPA complete -- four primary modes are implemented
+- The public prototype supports four primary modes.
 - TraditionBrowser: browse Judaism, Christianity (5 denominations), Islam with verse cards and Pew explainer (2023-24 U.S. Religious Landscape Study: Christianity 62%, Judaism 2%, Islam 1% of U.S. adults; source: https://www.pewresearch.org/religious-landscape-study/region/united-states/; snapshot: `src/data/pew-religious-composition.snapshot.ts`)
 - VerseLookup: fetch live verse from Sefaria / bible-api.com / Quran.com by reference
 - CrossTraditionCompare: 20 pre-seeded themes, side-by-side three-panel layout
 - ObservancesCalendar: year-selectable holiday calendar for all three traditions; .ics download per event or full year
-- SkillsGallery: in-app catalog of the five ARE operational skills, accessible at /skills via sidebar "Skill library" link; the generated repository catalog indexes local skill packages
-- OriginArchive: hidden historical archive route backed by static content in `public/origin/` (easter egg -- no nav link in ModeNav)
-- Agent skills package complete: okhp3-verse-lookup, okhp3-tradition-reference, okhp3-cross-tradition-compare, okhp3-tradition-observance-calendar, okhp3-celestial-data
-- SkillsGallery page at /skills: in-app catalog of the five ARE operational skills with descriptions, IN/OUT scope, category badges, GitHub links. The catalog also includes local governance, design, evaluation, and deployment skills used by agents but not exposed as app features.
-- Google Analytics 4 integrated: gtag snippet in index.html, usePageTracking hook fires page_view per route change
+- SkillsGallery: the sidebar links to five operational skills at `/skills`. The [repository catalog](.agents/skills/README.md) also lists tools for maintaining the packages.
+- OriginArchive: the sidebar links to the project history at `/origin`, with assets under `public/origin/`.
 - GitHub Pages deploy workflow in place (.github/workflows/deploy-pages.yml)
 - Vite base path: `/` in dev, `/abrahamic-reference-engine/` in production build (conditional on `command`)
 - React Router basename driven by `import.meta.env.BASE_URL` -- empty in dev, `/abrahamic-reference-engine` in prod
@@ -100,7 +99,7 @@ versions, with official release sources and explicit unknowns.
 | `/compare` | CrossTraditionCompare |
 | `/observances` | ObservancesCalendar |
 | `/skills` | SkillsGallery (agent skills catalog) |
-| `/origin` | OriginArchive (historical archive, easter egg) |
+| `/origin` | OriginArchive (historical archive) |
 | `/*` | Redirects to `/browse` |
 
 ### APIs
@@ -154,17 +153,9 @@ versions, with official release sources and explicit unknowns.
 
 ## Known Issues / Work in Progress
 
-- GitHub Pages: deploy workflow exists but Pages must be enabled in GitHub repo settings (Settings > Pages > Source: GitHub Actions) after pushing to main
-- GitHub push of `.github/workflows/` requires a token with `workflow` scope -- add the file via GitHub web UI if token lacks that scope
-- LDS/Restorationist and Orthodox Christian denomination support is partial -- canon scope notes tracked as a follow-up
-- The current release still lacks deterministic route, accessibility, and
-  provider-contract test coverage.
-- Deterministic API contract coverage and runtime stale-response guards are now
-  present; browser route, accessibility, and race-state tests remain open.
-- GitHub Pages direct-route, favicon, manifest, and subpath behavior still requires a production smoke test.
-- The local Pages artifact check covers generated subpath asset and manifest
-  paths; a hosted production smoke test is still required for direct routes.
-- Paraphrase discovery and commentary-level controls remain origin requirements that are not implemented in the current exact-reference SPA.
+- LDS/Restorationist and Orthodox Christian denomination support remains partial. See [the release reviews](docs/reviews/) for canon and edition limits.
+- API contract tests and Playwright checks cover routes, accessibility, and stale responses. The local Pages checks verify asset paths, direct navigation, and reloads. For a specific release, check the hosted smoke test in the deployment run.
+- Phrase discovery searches for literal matches in the checked-in comparison quotations. The [M5 decision](docs/reviews/are-mitigation-backlog.md) retired fuzzy matching, paraphrase suggestions, and commentary-depth controls for this prototype.
 - `node_modules/` is not committed; run `npm ci` or `npm install` before local build validation.
 
 ---
