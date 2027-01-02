@@ -1,3 +1,7 @@
 # Check text files out with LF on every computer, including Windows.
 # Keep this rule first. Later rules win.
 * text=auto eol=lf
+
+# GitHub's Languages bar: leave out the agent skills folder.
+# The skills published from here still count, through their copies in skills/.
+.agents/** linguist-vendored
