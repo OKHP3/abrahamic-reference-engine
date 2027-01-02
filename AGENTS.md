@@ -258,6 +258,7 @@ absent. The command inventory is:
 | `npm run test:e2e:pages` | Check local production routes and the Pages fallback after a build |
 | `npm run test:e2e:pages:hosted` | Check an existing deployment with `PLAYWRIGHT_BASE_URL` set to its URL |
 | `npm run test:mercury-dates` | Validate Mercury retrograde date coverage |
+| `npm run test:line-endings` | Check that a Windows checkout keeps the stored line endings |
 | `npm run test:technologies` | Test technology inventory and version selection |
 | `npm run audit:technologies -- --output .local/state/technology-audit` | Refresh the release comparison. Add `--offline` for source inventory only. |
 | `npm run test:api` | Live provider checks in `scripts/test-api-live.js`; use when changing API adapters |
