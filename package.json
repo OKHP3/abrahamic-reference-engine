@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "lint": "eslint src --ext ts,tsx",
     "audit:technologies": "node scripts/audit-technologies.js",
+    "test:line-endings": "node --test scripts/line-endings.test.js",
     "test:technologies": "node --test scripts/audit-technologies.test.js",
     "test:unit": "node --import tsx --test tests/api-contracts.test.ts",
     "test:pages": "node scripts/check-pages-artifact.js",

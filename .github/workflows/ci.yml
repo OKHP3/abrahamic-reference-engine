@@ -26,6 +26,9 @@ jobs:
       - name: Test technology audit logic
         run: npm run test:technologies
 
+      - name: Check the line-ending rule against a Windows checkout
+        run: npm run test:line-endings
+
       - name: Install dependencies
         run: npm ci
         env:

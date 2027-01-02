@@ -1,2 +1,3 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Check text files out with LF on every computer, including Windows.
+# Keep this rule first. Later rules win.
+* text=auto eol=lf
